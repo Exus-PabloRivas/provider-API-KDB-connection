@@ -1,0 +1,25 @@
+# secrets and local config
+.env
+.env.*
+!.env.example
+
+# provider data never goes to git
+*.xlsx
+*.xlsm
+*.csv
+*.csv.gz
+*.parquet
+staging/
+
+# logs and local runs
+*.log
+
+# python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+.pytest_cache/
+build/
+dist/
