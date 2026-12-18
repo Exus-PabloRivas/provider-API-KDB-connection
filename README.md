@@ -10,6 +10,10 @@ Loads forecast data from providers into the `market` schema of the Exus KDB:
 The data model, tables and grants live in `Exus-Renewables/knowledge-db` (Flyway). This repo
 only writes data.
 
+Background, status and what has been verified against the Aurora API:
+[docs/CONTEXT.md](docs/CONTEXT.md). How we develop here (tests first, branches, PRs):
+[docs/DEVELOPMENT.md](docs/DEVELOPMENT.md).
+
 ## Layout
 
 ```
@@ -25,6 +29,7 @@ tests/
   integration/     dry runs against a KDB sandbox
   golden/          tracker fingerprint (hashes and counts only)
 scripts/           load_tracker.ps1, make_tracker_snapshot.py
+docs/              CONTEXT.md, DEVELOPMENT.md, plans/
 ```
 
 ## Setup
