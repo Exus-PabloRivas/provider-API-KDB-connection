@@ -8,6 +8,20 @@ through the same writer.
 
 It is **not** an Exus app (no FastAPI, no frontend, no OBO). It is a data pipeline.
 
+## Where to find things
+Read the file that matches the task before planning or answering.
+
+| Topic | File |
+|---|---|
+| Why the repo exists, status, verified Aurora findings, release cycle, open questions | [docs/CONTEXT.md](docs/CONTEXT.md) |
+| Development rules: tests, TDD, specs/plans, branches, PRs, definition of done | [docs/DEVELOPMENT.md](docs/DEVELOPMENT.md) |
+| Setup, how a load works, test kinds, roadmap | [README.md](README.md) |
+| Plans for milestones and non-trivial features | `docs/plans/` (finished or dropped ones go to `docs/history/`) |
+| Exus standard this repo follows (testing, code-style, planning) | `exus-standards` plugin skills |
+
+When a fact in `docs/CONTEXT.md` changes (status, a sandbox slot, a mapping), update it in
+the same change.
+
 ## What this repo never does
 - **No DDL.** It never creates or alters tables, views or grants. The schema lives in
   `Exus-Renewables/knowledge-db` (Flyway migrations). If a load needs a new column or table,
@@ -49,10 +63,24 @@ It is **not** an Exus app (no FastAPI, no frontend, no OBO). It is a data pipeli
 - A new provider mapping (metric, technology, scenario code) comes with a golden-value test
   checked against a known published number.
 
+## Tests come first
+Detail in [docs/DEVELOPMENT.md](docs/DEVELOPMENT.md).
+- **Every new feature or behaviour change comes with tests**, unless the user says otherwise
+  for that change. Only `chore`/docs changes that touch no behaviour ship without tests.
+- **Red, then green.** Write the tests first, run them and show they fail for the right
+  reason, then implement until green. For a bug: a reproducing test first. Never bend a test
+  to fit the code.
+- Non-trivial features start with a plan in `docs/plans/YYYY-MM-DD-<topic>.md` whose
+  acceptance criteria map to the tests that will be written first.
+- Provider HTTP calls are mocked at the boundary. No test calls a real provider API.
+
 ## Working style
 - Plan before non-trivial changes. Explain the plan and wait for the user's OK.
 - Keep changes small and focused. Do not touch unrelated files.
-- Git: the user commits and pushes. Do not run `git commit` or `git push`.
+- Git: Claude may create branches and commit on them (never on `main`). **Claude never runs
+  `git push`**: the user pushes and opens the PR.
+- Every time a PR is ready, give the PR description in the chat as a Markdown block (in
+  Spanish), following the template in [docs/DEVELOPMENT.md](docs/DEVELOPMENT.md).
 
 ## Commands
 ```bash
